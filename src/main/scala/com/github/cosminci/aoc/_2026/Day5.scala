@@ -26,11 +26,11 @@ object Day5 {
 
   private def calculateSumOfReachableNumbersWithMax4Digits(ops: Array[Op]) = {
     @tailrec
-    def dfs(frontier: Set[Int], visited: Set[Int]): Int = {
+    def bfs(frontier: Set[Int], visited: Set[Int]): Int = {
       val next = frontier.flatMap(n => ops.map(applyOp(n, _))).filter(_ < 10000).diff(visited)
-      if (next.isEmpty) visited.sum else dfs(frontier = next, visited = visited ++ next)
+      if (next.isEmpty) visited.sum else bfs(frontier = next, visited = visited ++ next)
     }
-    dfs(frontier = Set(0), visited = Set.empty)
+    bfs(frontier = Set(0), visited = Set.empty)
   }
 
   private def applyOp(n: Int, op: Op) = op match {

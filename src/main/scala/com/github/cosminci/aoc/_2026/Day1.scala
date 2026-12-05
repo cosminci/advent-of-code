@@ -8,7 +8,7 @@ object Day1 {
     val ids = loadInputAsInts("2026/day1.txt")
 
     println(s"Part 1: ${findThreeMostCommonIDs(ids, orderFn = x => -x)}")
-    println(s"Part 1: ${findThreeMostCommonIDs(ids, orderFn = x => x)}")
+    println(s"Part 2: ${findThreeMostCommonIDs(ids, orderFn = x => x)}")
   }
 
   private def findThreeMostCommonIDs(ids: Seq[Int], orderFn: Int => Int) =

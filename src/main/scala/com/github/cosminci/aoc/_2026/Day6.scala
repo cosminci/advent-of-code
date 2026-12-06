@@ -17,11 +17,11 @@ object Day6 {
     def +(other: Pos): Pos = Pos(x + other.x, y + other.y)
     def -(other: Pos): Pos = Pos(x - other.x, y - other.y)
   }
-  case class Orientation(swap: Boolean, signX: Int, signY: Int) {
-    def transform(p: Pos): Pos = if (swap) Pos(signX * p.y, signY * p.x) else Pos(signX * p.x, signY * p.y)
+  case class Orientation(swapAxes: Boolean, signX: Int, signY: Int) {
+    def transform(p: Pos): Pos = if (swapAxes) Pos(signX * p.y, signY * p.x) else Pos(signX * p.x, signY * p.y)
   }
 
-  private def findLightInTheMiddle(graph: Map[Int, Set[Int]]) = {
+  private def findLightInTheMiddle(graph: Map[Int, Set[Int]]): Int = {
     val corners = graph.keySet.filter(graph(_).size == 2)
     @tailrec
     def bfs(toVisit: Seq[Set[Int]], visited: Seq[Set[Int]]): Int = {
@@ -60,7 +60,7 @@ object Day6 {
         if (toVisit.isEmpty) visited
         else {
           val next = toVisit.flatMap(graph).filterNot(visited.contains)
-          bfs(next, distance + 1, visited ++ next.iterator.map(_ -> (distance + 1)))
+          bfs(next, distance + 1, visited ++ next.map(_ -> (distance + 1)))
         }
 
       bfs(toVisit = Set(start), distance = 0, visited = Map(start -> 0))

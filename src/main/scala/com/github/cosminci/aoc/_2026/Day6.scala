@@ -34,7 +34,7 @@ object Day6 {
         case _           => bfs(nextToVisit, nextVisited)
       }
     }
-    bfs(Seq(corners), Seq(corners))
+    bfs(toVisit = Seq(corners), visited = Seq(corners))
   }
 
   private def find2026Coordinates(graph: Map[Int, Set[Int]]): Option[Pos] = {
@@ -42,9 +42,9 @@ object Day6 {
     val (pos1Target, pos2Target, pos3Target) = (Pos(47, 30), Pos(29, 59), Pos(56, 35))
 
     val orientations = for {
-      swap  <- Vector(false, true)
-      signX <- Vector(1, -1)
-      signY <- Vector(1, -1)
+      swap  <- Seq(false, true)
+      signX <- Seq(1, -1)
+      signY <- Seq(1, -1)
     } yield Orientation(swap, signX, signY)
 
     orientations.find { orientation =>

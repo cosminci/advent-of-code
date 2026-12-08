@@ -23,12 +23,12 @@ object Day8 {
   }
 
   private def findPasswordByStringNecromancy(seed: String, start: Long, length: Int) = {
-    val mem = mutable.Map.empty[Long, Char]
     @tailrec
     def findBlock(targetIndex: Long, blockStart: Long = seed.length, blockLength: Long = 1): (Long, Long) =
       if (targetIndex < blockStart + blockLength) (blockStart, blockLength)
       else findBlock(targetIndex, blockStart + blockLength, blockLength + 1)
 
+    val mem = mutable.Map.empty[Long, Char]
     def resolve(targetIndex: Long): Char = mem.getOrElseUpdate(targetIndex, {
       if (targetIndex < seed.length) seed(targetIndex.toInt)
       else {

@@ -40,7 +40,7 @@ object Day9 {
         findPossibleShapes(pos, known, unknown) match {
           case Seq(shape) => Some(pos -> shape)
           case Seq(shapeA, shapeB) if requiresSingleLoop =>
-            findBlockedDir(pos, known, nonWallCount)
+            findShortCycleDir(pos, known, nonWallCount)
               .map(dir => pos -> (if (shapeDirections(shapeA).contains(dir)) shapeB else shapeA))
           case _ => None
         }
@@ -52,7 +52,7 @@ object Day9 {
     loop(known, unknown)
   }
 
-  private def findBlockedDir(pos: Pos, known: Map[Pos, Char], nonWallCount: Int) = {
+  private def findShortCycleDir(pos: Pos, known: Map[Pos, Char], nonWallCount: Int) = {
     def dirsFrom(p: Pos) = known.get(p).flatMap(shapeDirections.get).getOrElse(Seq.empty)
 
     @tailrec

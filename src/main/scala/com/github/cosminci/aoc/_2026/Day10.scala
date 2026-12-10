@@ -21,7 +21,7 @@ object Day10 {
   }
 
   private def findShortestPathsIndependently(robots: Set[Pos], region: Region): Long = {
-    val distanceToShelter = computeBfsDistances(region.shelters, region)
+    val distanceToShelter = computeDistancesToShelters(region)
     robots.iterator.map(robot => distanceToShelter(robot).toLong).sum
   }
 
@@ -29,7 +29,7 @@ object Day10 {
   type UniqueId  = Int // unique id to model the priority queue as a TreeMap
   type PQueueKey = (Priority, UniqueId)
   private def findShortestPathsSynchronized(robots: Set[Pos], region: Region): Long = {
-    val distanceToShelter = computeBfsDistances(region.shelters, region)
+    val distanceToShelter = computeDistancesToShelters(region)
     @tailrec
     def loop(toVisit: TreeMap[PQueueKey, (Set[Pos], Int)], visited: Map[Set[Pos], Int], id: Int): Long = {
       val (_, (curr, steps)) = toVisit.head
@@ -53,7 +53,7 @@ object Day10 {
     loop(toVisit = initialToVisit, visited = Map(robots -> 0), id = 1)
   }
 
-  private def computeBfsDistances(start: Set[Pos], region: Region): Map[Pos, Int] = {
+  private def computeDistancesToShelters(region: Region): Map[Pos, Int] = {
     @tailrec
     def loop(toVisit: Set[Pos], visited: Map[Pos, Int], steps: Int): Map[Pos, Int] = {
       if (toVisit.isEmpty) visited
@@ -62,7 +62,7 @@ object Day10 {
         loop(next, visited ++ next.map(_ -> (steps + 1)), steps + 1)
       }
     }
-    loop(toVisit = start, visited = start.map(_ -> 0).toMap, steps = 0)
+    loop(toVisit = region.shelters, visited = region.shelters.map(_ -> 0).toMap, steps = 0)
   }
 
   private val directions = Seq(Pos(-1, 0), Pos(1, 0), Pos(0, -1), Pos(0, 1))

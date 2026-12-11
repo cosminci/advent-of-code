@@ -57,7 +57,7 @@ object Day11 {
         }
       }
       mergeIntervals(previous)
-    }.map(range => range.r - range.l + 1).sum
+    }.map(interval => interval.r - interval.l + 1).sum
 
 
   private def mergeIntervals(intervals: Seq[Interval]): Seq[Interval] =

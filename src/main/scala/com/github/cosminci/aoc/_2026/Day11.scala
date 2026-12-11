@@ -32,8 +32,8 @@ object Day11 {
   private def atLeast(n: Long): Interval = Interval(n, Long.MaxValue)
   private def atMost(n: Long): Interval  = Interval(Long.MinValue, n)
 
-  private def countPossibleLocationIds(ops: Seq[String]): Long = {
-    val intervals = ops.reverse.foldLeft(Seq(Interval(l = 2026L, r = 2026L))) { (intervals, op) =>
+  private def countPossibleLocationIds(ops: Seq[String]): Long =
+    ops.reverse.foldLeft(Seq(Interval(l = 2026L, r = 2026L))) { (intervals, op) =>
       val previous = intervals.flatMap { interval =>
         op match {
           case s"acc + $x if acc < $y" =>
@@ -57,9 +57,8 @@ object Day11 {
         }
       }
       mergeIntervals(previous)
-    }
-    intervals.map(range => range.r - range.l + 1).sum
-  }
+    }.map(range => range.r - range.l + 1).sum
+
 
   private def mergeIntervals(intervals: Seq[Interval]): Seq[Interval] =
     intervals.sortBy(_.l).foldLeft(List.empty[Interval]) {
